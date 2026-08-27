@@ -111,7 +111,9 @@ ALL: [Module: null prototype] {
 
 
 # Changelog
+- 1.0.3 (inprogress)
 - 1.0.2
+   - Fix input buffers > 8k compatibility with C version.
    - clean up empty base class.
 - 1.0.1
    - Allow blank string as salt.

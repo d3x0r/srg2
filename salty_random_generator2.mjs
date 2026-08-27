@@ -588,11 +588,11 @@ function KangarooTwelveJS() {
 		realBuf : null,
 	};
 	let phase = 1;
-	data.k = new KangarooTwelve((1600-capacity) / 8, 0, 0, 12, {});
+	data.k = new KangarooTwelve((1600-capacity) / 8, 32, 0, 12, {});
 	var K12 = {
 		init() {
 			//data.k.forget()
-			data.k = new KangarooTwelve((1600-capacity) / 8, 0, 0, 12, {});			
+			data.k = new KangarooTwelve((1600-capacity) / 8, 32, 0, 12, {});			
 		},
 		drop() {
 			data.keybuf = null;

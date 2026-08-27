@@ -1,6 +1,6 @@
 {
   "name": "@d3x0r/srg2",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Salty Random Genertor2 is a PRNG that uses user supplied strings and typed arrays to generate randomness.",
   "main": "salty_random_generator2.js",
   "module": "salty_random_generator2.mjs",
@@ -16,12 +16,19 @@
     "url": "git+https://github.com/d3x0r/srg2.git"
   },
   "keywords": [
-    "PRNG","crypt","decrypt","hash","kangaroo-twelve"
+    "PRNG",
+    "crypt",
+    "decrypt",
+    "hash",
+    "kangaroo-twelve"
   ],
   "author": "d3x0r",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/d3x0r/srg2/issues"
   },
-  "homepage": "https://github.com/d3x0r/srg2#readme"
+  "homepage": "https://github.com/d3x0r/srg2#readme",
+  "devDependencies": {
+    "google-closure-compiler": "^20251214.0.0"
+  }
 }
