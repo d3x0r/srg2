@@ -614,7 +614,6 @@ function KangarooTwelveJS() {
 					//console.log( "yay?", byteLength, buf );
 				} else {
 					buf = buf.join();
-					//console.log( "Buf join?", buf );
 				}
 				data.k.update( buf );
 			} else
@@ -950,6 +949,39 @@ function	Shuffle( numbers, count, RNG )
 	return x;
 }
 
+/* 
+ * gets an array of length specified, with values and counts filled as specified, with optional default fallback value
+ * 
+ * Example:
+ * getArrayWith(10, [{ value: 500, count: 2 }, { value: 100, count: 3 }]);
+ * [500, 500, 100, 100, 100, 0, 0, 0, 0, 0]
+ */
+export function getArrayWith(size, specs, fallback = 0) {
+  const head = specs.flatMap(({ value, count }) => Array(count).fill(value));
+  return head.concat(Array(Math.max(0, size - head.length)).fill(fallback));
+};
+
+
+
+/*
+ * Suffler( { salt() { } } ) 
+ *    returns object {
+ *        shuffle( deck [, count] );
+ *    }
+ *   returns a conditioned RNG with a list of cards to shuffle, the same array
+ *   shuffle takes the array of things to shuffle, and an option count of cards to deal back from the deck.
+ *
+ * Example 1: 
+ *    // repeatable deck shuffle...
+ *    // every time creates a fresh deck of cards to shuffle with a seed...
+ * const numbers = getArrayWith( 3000, [ { value: 500, count:2  }, {value:100, count:3}, {value:1, 300} ] );
+ * new Shuffler( { salt: (salt)=>{salt.push( "my salt" );} ).shuffle( numbers )
+ * const win = numbers[next_card];
+ *
+ * Example 2: make an array filled with 1-N, and shuffle it.
+ * const numbers = Array.from({ length: N }, (_, i) => i + 1)
+ * new Shuffler( { salt: (salt)=>{salt.push( "my salt" );} ).shuffle( numbers )
+ */
 function Shuffler( opts ) {
 	var RNG;
 	if( opts && opts.salt ) {
